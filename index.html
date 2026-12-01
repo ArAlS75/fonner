@@ -45,17 +45,21 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .view-panel{left:calc(86*var(--u));top:calc(399*var(--u));width:calc(294*var(--u));height:calc(166*var(--u))}
 .view-card{position:absolute;top:calc(39.5*var(--u));width:calc(71.3*var(--u));height:calc(87*var(--u));border-radius:calc(7.256*var(--u));background:var(--btn);opacity:.55;overflow:hidden;transition:opacity .2s}
 .view-card.active,.view-card:hover{opacity:1}
+.view-scroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-radius:calc(26.915*var(--u))}
+.view-scroll::-webkit-scrollbar{display:none}
+.view-track{position:relative;height:100%}
 .view-card i{position:absolute;background:#333337;border-radius:calc(3*var(--u))}
 .view-card.tall{height:calc(133*var(--u))}
-.prezy .view-card{width:calc(87*var(--u));height:calc(64*var(--u))}
 .view-card.post span{position:absolute;left:0;right:0;top:calc(4*var(--u));text-align:center;font-size:calc(7*var(--u));color:var(--w4);font-weight:500}
 .view-card.post.active span{color:var(--w8)}
-/* format */
-.format-switch{position:absolute;left:calc(126*var(--u));top:calc(590*var(--u));width:calc(212*var(--u));height:calc(47*var(--u));background:var(--pad);border-radius:calc(34*var(--u));display:flex}
-.format-thumb{position:absolute;top:0;left:0;width:50%;height:100%;border-radius:calc(34*var(--u));background:var(--btn);transition:left .25s}
-.prezy .format-thumb{left:50%}
-.format-option{position:relative;flex:1;font-size:calc(10*var(--u));color:var(--w4)}
-.format-option.active{color:var(--w8)}
+.size-pad{left:calc(86*var(--u));top:calc(585*var(--u));width:calc(294*var(--u));height:calc(62*var(--u));display:flex;align-items:center;gap:calc(7*var(--u));padding:0 calc(18*var(--u))}
+.size-pad .sz-l{width:calc(52*var(--u));font-size:calc(7.8*var(--u));line-height:1.25;color:var(--w4)}
+.size-pad input{width:calc(72*var(--u));height:calc(32*var(--u));border-radius:calc(16*var(--u));border:0;background:var(--btn);color:var(--w4);text-align:center;font-size:calc(10*var(--u));font-weight:500;-moz-appearance:textfield;appearance:textfield;padding:0;transition:background .2s,color .2s}
+.size-pad input::-webkit-outer-spin-button,.size-pad input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.size-pad input:hover,.size-pad input:focus{color:var(--w8)}
+.size-pad.on input{background:var(--pill);color:var(--w8)}
+.size-pad i{font-style:normal;color:var(--w4);font-size:calc(10*var(--u))}
+.size-pad em{font-style:normal;font-size:calc(7.8*var(--u));color:var(--w4)}
 /* docks (Презы) */
 .dock-bg{position:absolute;background:rgba(24,24,26,.72);backdrop-filter:blur(calc(31.3*var(--u)));-webkit-backdrop-filter:blur(calc(31.3*var(--u)));border-radius:calc(34*var(--u));transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;pointer-events:none}
 .dock-left{left:calc(69*var(--u));top:calc(153*var(--u));width:calc(328*var(--u));height:calc(501*var(--u))}
@@ -211,8 +215,8 @@ body.is-prezy.right-off .rgroup{transform:translateX(calc(420*var(--u)))}
     <div class="dock-bg dock-left"></div>
     <section class="pad mode-pads" aria-label="Эффекты"><div class="mode-scroll" id="modeScroll"><div class="mode-track" id="modeTrack"><div class="dot" id="modeDot"></div></div></div>
       <div class="variant-switch"><button class="arrow" id="prev" aria-label="Предыдущий вариант"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="variant-label" id="variantLabel">Fabric 1</button><button class="arrow" id="next" aria-label="Следующий вариант"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></section>
-    <section class="pad view-panel" id="viewPanel" aria-label="Примерка"><div class="dot" id="viewDot"></div></section>
-    <section class="format-switch" aria-label="Формат"><span class="format-thumb"></span><button class="format-option" data-format="sbol">Посты</button><button class="format-option" data-format="prezy">Презы</button></section>
+    <section class="pad view-panel" id="viewPanel" aria-label="Примерка"><div class="view-scroll" id="viewScroll"><div class="view-track" id="viewTrack"><div class="dot" id="viewDot"></div></div></div></section>
+    <section class="pad size-pad" id="sizePad" aria-label="Свой размер"><span class="sz-l">Свой размер</span><input id="szW" type="number" inputmode="numeric" min="64" max="4096" aria-label="Ширина, пиксели"><i>×</i><input id="szH" type="number" inputmode="numeric" min="64" max="4096" aria-label="Высота, пиксели"><em>px</em></section>
   </div>
   <div class="rgroup" id="rgroup">
     <div class="dock-bg dock-right"></div>
